@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário Moderno</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: #2d3748;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -250px;
+            right: -250px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -200px;
+            left: -200px;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 45px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            width: 100%;
+            max-width: 480px;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 12px;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        h2 {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #4a5568;
+            letter-spacing: 0.3px;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .form-group:focus-within label {
+            color: #667eea;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #fafafa;
+            color: #2d3748;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #667eea;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1), 0 4px 12px rgba(102, 126, 234, 0.15);
+            outline: none;
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .char-counter.warning {
+            color: #f5576c;
+        }
+
+        .validation-icon {
+            position: absolute;
+            right: 15px;
+            top: 43px;
+            font-size: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .validation-icon.show {
+            opacity: 1;
+        }
+
+        .error-message {
+            color: #f5576c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        input.error,
+        textarea.error {
+            border-color: #f5576c;
+            animation: shake 0.5s;
+        }
+
+        input.valid,
+        textarea.valid {
+            border-color: #48bb78;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button[type="reset"] {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 16px 24px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid #48bb78;
+        }
+
+        .toast.error {
+            border-left: 4px solid #f5576c;
+        }
+
+        .toast-icon {
+            font-size: 24px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(180deg); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 35px 25px;
+            }
+            
+            h2 {
+                font-size: 26px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .toast {
+                right: 20px;
+                left: 20px;
+                bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">0% Completo</div>
+        
+        <h2>📝 Cadastro</h2>
+        
+        <form id="modernForm" novalidate>
+            <div class="form-group">
+                <label for="name">Nome Completo</label>
+                <input type="text" id="name" name="name" placeholder="Digite seu nome" required>
+                <span class="validation-icon" id="nameIcon"></span>
+                <span class="error-message" id="nameError">Por favor, insira seu nome completo</span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                <span class="validation-icon" id="emailIcon"></span>
+                <span class="error-message" id="emailError">Por favor, insira um e-mail válido</span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Telefone</label>
+                <input type="tel" id="phone" name="phone" placeholder="(00) 00000-0000" required>
+                <span class="validation-icon" id="phoneIcon"></span>
+                <span class="error-message" id="phoneError">Formato: (00) 00000-0000</span>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Mensagem</label>
+                <textarea id="message" name="message" placeholder="Escreva sua mensagem aqui..." maxlength="500" required></textarea>
+                <div class="char-counter" id="charCounter">0 / 500</div>
+                <span class="error-message" id="messageError">Mensagem muito curta (mínimo 10 caracteres)</span>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" id="submitBtn">Enviar</button>
+                <button type="reset" id="resetBtn">Limpar</button>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Enviando...</p>
+            </div>
+        </form>
+    </div>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon"></span>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // Elementos do DOM
+        const form = document.getElementById('modernForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const messageInput = document.getElementById('message');
+        const charCounter = document.getElementById('charCounter');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const toast = document.getElementById('toast');
+        const loading = document.getElementById('loading');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Máscaras e validações
+        const phoneMask = (value) => {
+            return value
+                .replace(/\D/g, '')
+                .replace(/^(\d{2})(\d)/g, '($1) $2')
+                .replace(/(\d{5})(\d)/, '$1-$2')
+                .replace(/(-\d{4})\d+?$/, '$1');
+        };
+
+        phoneInput.addEventListener('input', (e) => {
+            e.target.value = phoneMask(e.target.value);
+            validateField(phoneInput);
+        });
+
+        // Contador de caracteres
+        messageInput.addEventListener('input', () => {
+            const count = messageInput.value.length;
+            charCounter.textContent = `${count} / 500`;
+            
+            if (count > 450) {
+                charCounter.classList.add('warning');
+            } else {
+                charCounter.classList.remove('warning');
+            }
+            
+            validateField(messageInput);
+        });
+
+        // Validação de campos
+        function validateField(field) {
+            const fieldName = field.name;
+            const value = field.value.trim();
+            let isValid = false;
+
+            switch(fieldName) {
+                case 'name':
+                    isValid = value.length >= 3 && value.includes(' ');
+                    break;
+                case 'email':
+                    isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+                    break;
+                case 'phone':
+                    isValid = /^\(\d{2}\) \d{5}-\d{4}$/.test(value);
+                    break;
+                case 'message':
+                    isValid = value.length >= 10;
+                    break;
+            }
+
+            const icon = document.getElementById(`${fieldName}Icon`);
+            const error = document.getElementById(`${fieldName}Error`);
+
+            if (value.length > 0) {
+                if (isValid) {
+                    field.classList.remove('error');
+                    field.classList.add('valid');
+                    icon.textContent = '✓';
+                    icon.style.color = '#48bb78';
+                    icon.classList.add('show');
+                    error.classList.remove('show');
+                } else {
+                    field.classList.add('error');
+                    field.classList.remove('valid');
+                    icon.textContent = '✗';
+                    icon.style.color = '#f5576c';
+                    icon.classList.add('show');
+                    error.classList.add('show');
+                }
+            } else {
+                field.classList.remove('error', 'valid');
+                icon.classList.remove('show');
+                error.classList.remove('show');
+            }
+
+            updateProgress();
+            return isValid;
+        }
+
+        // Atualizar barra de progresso
+        function updateProgress() {
+            const fields = [nameInput, emailInput, phoneInput, messageInput];
+            let completed = 0;
+
+            fields.forEach(field => {
+                if (validateField(field)) completed++;
+            });
+
+            const progress = (completed / fields.length) * 100;
+            progressFill.style.width = progress + '%';
+            progressText.textContent = Math.round(progress) + '% Completo';
+        }
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toast.className = `toast ${type}`;
+            toastIcon.textContent = type === 'success' ? '✓' : '✗';
+            toastMessage.textContent = message;
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Salvar no localStorage
+        function saveFormData() {
+            const formData = {
+                name: nameInput.value,
+                email: emailInput.value,
+                phone: phoneInput.value,
+                message: messageInput.value,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('formDraft', JSON.stringify(formData));
+        }
+
+        // Carregar do localStorage
+        function loadFormData() {
+            const saved = localStorage.getItem('formDraft');
+            if (saved) {
+                const data = JSON.parse(saved);
+                nameInput.value = data.name || '';
+                emailInput.value = data.email || '';
+                phoneInput.value = data.phone || '';
+                messageInput.value = data.message || '';
+                
+                // Validar campos carregados
+                [nameInput, emailInput, phoneInput, messageInput].forEach(field => {
+                    if (field.value) validateField(field);
+                });
+            }
+        }
+
+        // Auto-save enquanto digita
+        [nameInput, emailInput, phoneInput, messageInput].forEach(field => {
+            field.addEventListener('input', () => {
+                validateField(field);
+                saveFormData();
+            });
+        });
+
+        // Enviar formulário
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Validar todos os campos
+            const fields = [nameInput, emailInput, phoneInput, messageInput];
+            let allValid = true;
+            
+            fields.forEach(field => {
+                if (!validateField(field)) {
+                    allValid = false;
+                }
+            });
+
+            if (!allValid) {
+                showToast('Por favor, preencha todos os campos corretamente!', 'error');
+                return;
+            }
+
+            // Simular envio
+            submitBtn.disabled = true;
+            loading.classList.add('show');
+
+            setTimeout(() => {
+                loading.classList.remove('show');
+                submitBtn.disabled = false;
+                showToast('Formulário enviado com sucesso! 🎉', 'success');
+                
+                // Limpar localStorage
+                localStorage.removeItem('formDraft');
+                
+                // Reset form
+                form.reset();
+                fields.forEach(field => {
+                    field.classList.remove('valid', 'error');
+                    document.getElementById(`${field.name}Icon`).classList.remove('show');
+                });
+                updateProgress();
+                charCounter.textContent = '0 / 500';
+            }, 2000);
+        });
+
+        // Reset button
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            setTimeout(() => {
+                const fields = [nameInput, emailInput, phoneInput, messageInput];
+                fields.forEach(field => {
+                    field.classList.remove('valid', 'error');
+                    document.getElementById(`${field.name}Icon`).classList.remove('show');
+                    document.getElementById(`${field.name}Error`).classList.remove('show');
+                });
+                updateProgress();
+                charCounter.textContent = '0 / 500';
+                localStorage.removeItem('formDraft');
+                showToast('Formulário limpo!', 'success');
+            }, 100);
+        });
+
+        // Carregar dados salvos ao iniciar
+        window.addEventListener('load', loadFormData);
+    </script>
+</body>
+</html>
