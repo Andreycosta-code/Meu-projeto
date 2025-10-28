@@ -1,0 +1,119 @@
+/* Configurações básicas e fundo vibrante */
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff00cc, #3333ff); /* Gradiente roxo e azul */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+/* Estilo do container principal do formulário */
+.form-container {
+    background-color: #ffffff; /* Fundo branco para contraste */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 0 5px rgba(255, 255, 255, 0.5); /* Sombra e borda "flutuante" */
+    width: 100%;
+    max-width: 450px;
+    animation: fadeIn 1s ease-out; /* Animação de entrada */
+}
+
+/* Título do Formulário */
+h2 {
+    text-align: center;
+    color: #ff00cc; /* Cor vibrante */
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Grupos de Campos */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Rótulos (Labels) */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #3333ff; /* Outra cor vibrante */
+    letter-spacing: 0.5px;
+}
+
+/* Estilo dos Campos de Input e Textarea */
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito ao focar (animação) */
+input:focus,
+textarea:focus {
+    border-color: #ff00cc; /* Borda fica vibrante ao focar */
+    box-shadow: 0 0 8px rgba(255, 0, 204, 0.4); /* Sombra brilhante */
+    outline: none; /* Remove a borda padrão do navegador */
+}
+
+/* Estilo do Placeholder */
+::placeholder {
+    color: #a0a0a0;
+    font-style: italic;
+}
+
+/* Botões */
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: transform 0.2s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Botão Enviar (Submit) */
+button[type="submit"] {
+    background-color: #ff00cc; /* Cor Principal Vibrante */
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 0, 204, 0.5);
+}
+
+/* Botão Limpar (Reset) */
+button[type="reset"] {
+    background-color: #3333ff; /* Cor Secundária Vibrante */
+    color: white;
+    box-shadow: 0 4px 15px rgba(51, 51, 255, 0.5);
+}
+
+/* Efeito Hover (animação nos botões) */
+button:hover {
+    transform: translateY(-3px); /* Leve levantamento */
+    opacity: 0.9;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Keyframes para animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
